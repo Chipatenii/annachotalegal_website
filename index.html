@@ -11,6 +11,36 @@
     <script src="js/contactform.js" defer></script>
 </head>
 <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-vision" viewBox="0 0 24 24"><path d="M2 12C7 2 17 2 22 12 17 22 7 22 2 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+        <symbol id="i-mission" viewBox="0 0 24 24"><path d="M21.7 10a10 10 0 1 1-7.7-7.7M17.9 11a6 6 0 1 1-5-5M12 12l6-6m0 0V4l3-3v2h2l-3 3z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Zm-4 10 3 3 5-6"/></symbol>
+        <symbol id="i-people" viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2M17 3.5a4 4 0 0 1 0 7.5m2 3a5 5 0 0 1 3 5v2"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+        <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m8 15-2 7 6-3 6 3-2-7M9 9l2 2 4-4"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-6 4zm2-10h10M7 12h6"/></symbol>
+        <symbol id="i-contract" viewBox="0 0 24 24"><path d="M19 11V6l-4-4H5v20h14v-3M14 2v5h5M8 10h5m-5 4h3m2 2 6-6 2 2-6 6-3 1z"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M7 8h6m-6 4h4"/></symbol>
+        <symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 2v19m-5 0h10M3 6h18M5 6l-4 9h8zm14 0-4 9h8zM1 15q4 5 8 0m6 0q4 5 8 0"/></symbol>
+        <symbol id="i-court" viewBox="0 0 24 24"><path d="M2 8l10-6 10 6H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></symbol>
+        <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v9c0 2 3 3 6 3m-6-7q1 2.5 6 2.5M16 6v2"/><circle cx="16" cy="16" r="6"/><path d="M16 14v4"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M4 9.5V21h6v-7h4v7h6V9.5"/></symbol>
+        <symbol id="i-family" viewBox="0 0 24 24"><path d="M12 21 3.5 12a6 6 0 0 1 8.5-8 6 6 0 0 1 8.5 8z"/></symbol>
+        <symbol id="i-office" viewBox="0 0 24 24"><path d="M2 22h20M4 22V2h11v20m0-14h5v14M8 6h3M8 10h3M8 14h3m-2 8v-4h2v4"/></symbol>
+        <symbol id="i-trade" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+        <symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4q0-1 1-1h6q1 0 1 1v3M2 12q10 4 20 0m-10 1v3"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></symbol>
+        <symbol id="i-medical" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><path d="M12 8v8m-4-4h8"/></symbol>
+        <symbol id="i-mining" viewBox="0 0 24 24"><path d="m3 21 13-13m-8-6q12 0 14 14L11 5Zm5 9-9 11"/></symbol>
+        <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m4 9 7-7 7 7-7 7zM3 10l9-9M10 17l9-9m-4 5 7 7-2 2-7-7M2 21h9"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2H4q-2 0-2 2c1 10 8 17 18 18q2 0 2-2v-3q0-1-1-1.5L16 14l-2 2q-4-2-6-6l2-2-1.5-5Q8 2 7 2Z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m0-10v.1m4 9.9v-7m0 3a3 3 0 0 1 6 0v4"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    </svg>
     <a class="skip" href="#home">Skip to content</a>
     <header id="header-bar">
         <div class="container header-row">
@@ -96,61 +126,73 @@
                 <div class="firm">
                     <h2>About the firm</h2>
                     <p>A premier legal firm based in Lusaka, Zambia, providing efficient and effective legal services across diverse practice areas.</p>
-                    <div class="principles">
+                    <div class="principles purpose">
                         <div>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-vision"/></svg>
                             <h3>Our Vision</h3>
                             <p>To provide prompt, efficient, and reliable legal solutions to our clients.</p>
                         </div>
                         <div>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mission"/></svg>
                             <h3>Our Mission</h3>
                             <p>To offer excellent and expedited legal services through dedication and professionalism.</p>
                         </div>
                     </div>
-                    <details>
-                        <summary>Our Core Values</summary>
+                    <div class="values">
+                        <h3>Our Core Values</h3>
                         <div class="principles">
                             <div>
-                                <h3>Reliability</h3>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg>
+                                <h4>Reliability</h4>
                                 <p>We deliver on commitments and provide timely updates.</p>
                             </div>
                             <div>
-                                <h3>Integrity</h3>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg>
+                                <h4>Integrity</h4>
                                 <p>We act with honesty and uphold the highest ethical standards.</p>
                             </div>
                             <div>
-                                <h3>Client-Centred</h3>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-people"/></svg>
+                                <h4>Client-Centred</h4>
                                 <p>We prioritize responsiveness, clarity, and practical outcomes.</p>
                             </div>
                             <div>
-                                <h3>Confidentiality</h3>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg>
+                                <h4>Confidentiality</h4>
                                 <p>We protect client information and handle matters with discretion.</p>
                             </div>
                             <div>
-                                <h3>Excellence</h3>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-award"/></svg>
+                                <h4>Excellence</h4>
                                 <p>We apply rigorous legal research and precise drafting.</p>
                             </div>
                         </div>
-                    </details>
+                    </div>
                     <details>
-                        <summary>Client Service Commitment</summary>
+                        <summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Client Service Commitment</summary>
                         <div class="principles">
                             <div>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg>
                                 <h3>Responsive Communication</h3>
                                 <p>We provide timely updates and explain legal options in plain language.</p>
                             </div>
                             <div>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-contract"/></svg>
                                 <h3>Clear Engagement</h3>
                                 <p>We define scope, timelines, and deliverables at the outset.</p>
                             </div>
                             <div>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg>
                                 <h3>Confidentiality</h3>
                                 <p>We protect client information and handle all matters discreetly.</p>
                             </div>
                             <div>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg>
                                 <h3>Quality &amp; Diligence</h3>
                                 <p>We apply thorough research, careful review, and attention to detail.</p>
                             </div>
                             <div>
+                                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-scales"/></svg>
                                 <h3>Ethical Practice</h3>
                                 <p>We act in accordance with professional standards and applicable laws.</p>
                             </div>
@@ -165,72 +207,102 @@
                 <h2>Core legal services</h2>
                 <div class="services-grid">
                     <div>
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-court"/></svg>
                         <h3>Litigation &amp; Representation</h3>
                         <p>Professional advocacy and representation at all levels of the judicial system.</p>
                     </div>
                     <div>
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg>
                         <h3>Dispute Resolution</h3>
                         <p>Efficient conflict resolution through mediation, arbitration, and negotiated settlements.</p>
                     </div>
                     <div>
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg>
                         <h3>Research &amp; Drafting</h3>
                         <p>Comprehensive research and precise drafting of complex legal opinions and documents.</p>
                     </div>
                     <div>
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-coins"/></svg>
                         <h3>Debt Collection</h3>
                         <p>Specialized recovery services for outstanding debts through ethical and lawful channels.</p>
                     </div>
                 </div>
-                <div class="split practice">
-                    <div>
-                        <h2>Areas of practice</h2>
-                        <p>The firm provides legal services in both criminal and civil law. Select a practice area to learn more.</p>
-                    </div>
-                    <div>
-                        <details>
-                            <summary>Contract &amp; Breach</summary>
-                            <p>Drafting, reviewing, and enforcing contractual agreements and remedies.</p>
-                        </details>
-                        <details>
-                            <summary>Conveyancing</summary>
-                            <p>Legal transfer and registration of property ownership and titles.</p>
-                        </details>
-                        <details>
-                            <summary>Family Law</summary>
-                            <p>Divorce, custody, maintenance, and matrimonial property matters.</p>
-                        </details>
-                        <details>
-                            <summary>Corporate Law</summary>
-                            <p>Company formation, compliance, governance, and corporate transactions.</p>
-                        </details>
-                        <details>
-                            <summary>Commercial Law</summary>
-                            <p>Trade agreements, business transactions, and commercial disputes.</p>
-                        </details>
-                        <details>
-                            <summary>Immigration Law</summary>
-                            <p>Work permits, visas, residency applications, and immigration compliance.</p>
-                        </details>
-                        <details>
-                            <summary>Employment Law</summary>
-                            <p>Workplace contracts, disputes, terminations, and labour relations.</p>
-                        </details>
-                        <details>
-                            <summary>Constitutional Law</summary>
-                            <p>Fundamental rights, constitutional interpretation, and judicial review.</p>
-                        </details>
-                        <details>
-                            <summary>Tort &amp; Negligence</summary>
-                            <p>Personal injury claims, professional negligence, and liability matters.</p>
-                        </details>
-                        <details>
-                            <summary>Investment &amp; Mining Licenses</summary>
-                            <p>Assistance with investment licenses from the Zambia Development Agency, and mining licenses for mining rights within the Republic of Zambia.</p>
-                        </details>
-                        <details>
-                            <summary>Criminal Law</summary>
-                            <p>Legal representation in litigation, pre-trial proceedings such as plea negotiations, bail applications, proceedings before law enforcement agencies, and compliance procedures within the Zambian criminal justice system.</p>
-                        </details>
+                <div class="practice">
+                    <h2>Areas of practice</h2>
+                    <p>Select the area that best fits your civil or criminal matter to start an enquiry.</p>
+                    <div class="practice-grid">
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-contract"/></svg>
+                            <h3>Contract &amp; Breach</h3>
+                            <p>Drafting agreements, reviewing terms and resolving breaches.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg>
+                            <h3>Conveyancing</h3>
+                            <p>Buying or selling property and registering title deeds.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-family"/></svg>
+                            <h3>Family Law</h3>
+                            <p>Divorce, child custody, maintenance and division of property.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-office"/></svg>
+                            <h3>Corporate Law</h3>
+                            <p>Company registration, governance, compliance and corporate transactions.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-trade"/></svg>
+                            <h3>Commercial Law</h3>
+                            <p>Trade agreements, business transactions and commercial disputes.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg>
+                            <h3>Immigration Law</h3>
+                            <p>Work permits, visa applications and residency requirements.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-case"/></svg>
+                            <h3>Employment Law</h3>
+                            <p>Employment contracts, dismissals and workplace disputes.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>
+                            <h3>Constitutional Law</h3>
+                            <p>Fundamental rights, constitutional interpretation and judicial review.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-medical"/></svg>
+                            <h3>Tort &amp; Negligence</h3>
+                            <p>Personal injury claims, negligence and liability disputes.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mining"/></svg>
+                            <h3>Investment &amp; Mining Licences</h3>
+                            <p>Investment licences through the Zambia Development Agency and applications for mining rights.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact-form" class="practice-link">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gavel"/></svg>
+                            <h3>Criminal Law</h3>
+                            <p>Bail applications, plea negotiations, trials and proceedings before law enforcement agencies.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#contact" class="practice-help">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg>
+                            <h3>Unsure where to start?</h3>
+                            <p>Contact the firm for help identifying the right service.</p>
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -260,18 +332,18 @@
                     <h2>Get in touch</h2>
                     <p>Contact our Lusaka office or send us an enquiry using the form.</p>
                     <div class="contact-details">
-                        <h3>Office</h3>
+                        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg>Office</h3>
                         Property No. 18, Kabulonga Road,<br>Ibex Hill, Lusaka, Zambia
-                        <h3>Phone</h3>
+                        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg>Phone</h3>
                         <a href="tel:+260760253990">+260 760 253 990</a><br>
                         <a href="tel:+260975025037">+260 975 025 037</a><br>
                         <a href="https://wa.me/260975025037" target="_blank" rel="noopener">WhatsApp</a>
-                        <h3>Email</h3>
+                        <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg>Email</h3>
                         <a href="mailto:annchotalegalpractitionersaclp@gmail.com">annchotalegal<wbr>practitionersaclp<wbr>@gmail.com</a>
                     </div>
                 </div>
                 <div>
-                    <form method="post" id="contact-form" action="include/contact-process.php">
+                    <form method="post" id="contact-form" tabindex="-1" action="include/contact-process.php">
                         <div>
                             <label for="contact-name">Name</label>
                             <input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
@@ -303,12 +375,12 @@
                 <div>
                     <a href="#home" class="logo"><img src="images/logo-annchota.png" width="260" height="70" alt="Ann Chota Legal Practitioners"></a>
                     <p>Providing efficient and effective legal services across diverse practice areas with unwavering commitment to our clients.</p>
-                    <a href="https://www.linkedin.com/company/ann-chota-legal-practitioners/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://www.linkedin.com/company/ann-chota-legal-practitioners/" target="_blank" rel="noopener" class="network"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-linkedin"/></svg>LinkedIn</a>
                 </div>
                 <address>
-                    Property No. 18, Kabulonga Road,<br>Ibex Hill, Lusaka, Zambia
-                    <div><a href="tel:+260760253990">+260 760 253 990</a><br><a href="tel:+260975025037">+260 975 025 037</a></div>
-                    <a href="mailto:annchotalegalpractitionersaclp@gmail.com">annchotalegal<wbr>practitionersaclp<wbr>@gmail.com</a>
+                    <div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg><span>Property No. 18, Kabulonga Road,<br>Ibex Hill, Lusaka, Zambia</span></div>
+                    <div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span><a href="tel:+260760253990">+260 760 253 990</a><br><a href="tel:+260975025037">+260 975 025 037</a></span></div>
+                    <div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg><a href="mailto:annchotalegalpractitionersaclp@gmail.com">annchotalegal<wbr>practitionersaclp<wbr>@gmail.com</a></div>
                 </address>
                 <nav aria-label="Footer">
                     <a href="#home">Home</a>

@@ -59,6 +59,8 @@ button, .scrolltop {
     padding: 0;
 }
 svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { flex: none; color: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
 :focus-visible { outline: 3px solid #148dde; outline-offset: 3px; }
 section:focus { outline: none; }
 .skip { position: fixed; left: 1rem; top: -10rem; z-index: 10; background: #fff; color: #111; padding: .75rem; }
@@ -130,8 +132,8 @@ address a, .contact-details a, #mobile-menu > a { display: inline-block; padding
 #home { background: #fff; color: #44413b; --accent: #754b17; }
 .hero { display: grid; grid-template-columns: 54% 46%; align-items: center; }
 .hero-copy { padding-block: clamp(4rem, 7vw, 7rem); position: relative; z-index: 1; }
-h1 { color: var(--ink); font-size: clamp(3.7rem, 6.7vw, 6rem); letter-spacing: -.045em; line-height: 1.04; }
-h1 span { display: block; color: var(--accent); font-size: .79em; letter-spacing: -.038em; }
+h1 { color: #a27422; font-size: clamp(3.7rem, 6.7vw, 6rem); letter-spacing: -.045em; line-height: 1.04; }
+h1 span { display: block; color: inherit; font-size: .79em; letter-spacing: -.038em; }
 .hero-copy p { margin-top: 1.6rem; font-size: clamp(1rem, 1.45vw, 1.18rem); max-width: 28em; line-height: 1.65; }
 .hero-art { align-self: stretch; position: relative; }
 .hero-art img {
@@ -175,6 +177,25 @@ main > section:not(#home) { padding-block: clamp(3rem, 6.5vw, 6rem); }
 .principles, .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 4rem; margin-block: 2rem; }
 .services-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
 .services-grid h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); }
+.principles > div { display: grid; grid-template-columns: auto 1fr; align-content: start; column-gap: 1rem; }
+.principles .icon { width: 1.75rem; height: 1.75rem; grid-row: span 2; }
+.purpose { gap: 1.25rem; }
+.purpose > div { background: var(--alt); border-radius: .6rem; padding: clamp(1.15rem, 2.5vw, 2rem); }
+.purpose .icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: .65rem;
+    border-radius: 50%;
+    background: rgb(191 147 71 / 14%);
+}
+.values { margin-block: 3rem; }
+.values > h3 { color: var(--title); font-size: 2rem; }
+.values .principles { grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+.values .principles > div { display: block; }
+.values h4 { margin: .5rem 0; font: 400 1.4rem/1.25 var(--serif); color: var(--title); }
+.values p, .practice-grid p { font-size: .96rem; line-height: 1.6; }
+.services-grid .icon { display: block; width: 2.25rem; height: 2.25rem; margin-bottom: 1rem; }
+summary::after { margin-left: auto; }
 details { border-top: 1px solid var(--line); }
 details:last-child { border-bottom: 1px solid var(--line); }
 summary {
@@ -191,13 +212,43 @@ summary::-webkit-details-marker { display: none; }
 summary:hover, details[open] summary { color: var(--accent); }
 summary::after { content: ""; width: .6rem; height: .6rem; margin-right: .4rem; flex: none; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 details[open] summary::after { transform: rotate(225deg); }
-details > p { padding: 0 1rem 1.5rem 0; }
+
+/* The entire practice item takes visitors to the enquiry form. */
+.practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.practice-grid a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-content: start;
+    gap: .5rem .9rem;
+    color: var(--text);
+    text-decoration: none;
+    padding: 1.4rem;
+    background: var(--surface);
+    border-radius: .55rem;
+    border: 1px solid var(--line);
+}
+.practice-grid h3 { font-size: 1.38rem; margin: 0; color: var(--title); text-wrap: initial; }
+.practice-grid p { grid-column: 2 / -1; }
+.practice-grid .icon:first-child { width: 1.7rem; height: 1.7rem; }
+.practice-grid .icon:last-child { grid-area: 1 / 3; width: 1.1rem; margin-top: .1rem; }
+.practice-grid .practice-help { background: rgb(191 147 71 / 10%); border-color: var(--accent); }
+.practice-grid a:is(:hover, :focus-visible) { border-color: var(--accent); }
+.practice-grid a:is(:hover, :focus-visible) h3 { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+#contact-form { scroll-margin-top: 1.5rem; }
+#contact-form:focus { outline: none; }
+
 #founder img { border-radius: .3rem; }
 .position { margin-bottom: 2rem; }
 #founder .actions { margin-top: 1rem; }
 
 /* Enquiries */
-.contact-details h3 { margin: 1.5rem 0 .2rem; }
+.contact-details h3, .network { display: inline-flex; align-items: center; gap: .65rem; }
+.contact-details h3 { display: flex; margin: 1.5rem 0 .2rem; }
 #contact-form { display: grid; gap: 1rem; }
 label { display: block; margin-bottom: .35rem; font-weight: 600; color: var(--title); }
 input, textarea {
@@ -220,12 +271,20 @@ textarea { resize: vertical; min-height: 8rem; }
 /* Footer */
 footer { padding: 4rem 0 3rem; font-size: .94rem; }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7%; }
+footer address { display: grid; align-content: start; gap: .9rem; }
+footer address div { display: flex; align-items: baseline; gap: .9rem; margin: 0; }
+footer address .icon { align-self: start; margin-top: .45rem; width: 1.28rem; }
+footer address div:first-child .icon { margin-top: .1rem; }
 .footer-grid p { margin-block: 1.2rem; max-width: 23rem; }
 .disclaimer, .credits { font-size: .875rem; color: #c7c4bf; }
 .disclaimer { padding: 2rem 0 1rem; border-top: 1px solid #494741; margin-top: 2rem; }
 .credits { justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; }
 
 @media (max-width: 68rem) {
+    .values .principles, .practice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .values .principles > div { display: grid; }
+    .values h4 { margin-top: 0; }
+
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .split { gap: 5%; }
 }
@@ -248,6 +307,12 @@ footer { padding: 4rem 0 3rem; font-size: .94rem; }
     footer { padding-bottom: 5rem; }
 }
 @media (max-width: 46rem) {
+    .practice-grid, .values .principles, .purpose { grid-template-columns: 1fr; }
+    .practice-grid { gap: .75rem; }
+    .practice-grid a { padding: 1rem; column-gap: .75rem; }
+    .purpose .icon { width: 2.6rem; height: 2.6rem; padding: .5rem; }
+    .principles > div { column-gap: .8rem; }
+    .values { margin-block: 2rem; }
     .hero, .split, .footer-grid { grid-template-columns: 100%; gap: 1.5rem; }
     .hero-copy { padding: 2.6rem 0 0; text-align: center; }
     h1 { font-size: clamp(2.8rem, 11.25vw, 4.15rem); }

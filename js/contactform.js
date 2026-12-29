@@ -2,7 +2,24 @@
     'use strict';
 
     const form = document.getElementById('contact-form');
-    if (!form || !window.fetch || !window.AbortController) return;
+    if (!form) return;
+
+    // Only replace suggestions. A visitor's own subject belongs to their draft.
+    const subject = form.elements.namedItem('subject');
+    let suggestion = '';
+    subject.addEventListener('input', () => { suggestion = ''; });
+    document.querySelectorAll('.practice-link').forEach(link => {
+        link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            if (subject.value.trim() && subject.value !== suggestion) return;
+            suggestion = link.querySelector('h3').textContent;
+            subject.value = suggestion;
+            subject.setCustomValidity('');
+            document.getElementById('output-contact').textContent = '';
+        });
+    });
+
+    if (!window.fetch || !window.AbortController) return;
 
     const submit = form.querySelector('[type="submit"]');
     const output = document.getElementById('output-contact');
