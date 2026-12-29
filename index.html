@@ -479,20 +479,28 @@
 
 					<div class="col-lg-6">
 						<div id="contact-form-holder">
-							<form method="post" id="contact-form" action='include/contact-process.php'>
-								<div class="margin-b32"><label>Name</label><input type="text" name="name"
-										class="comm-field" /></div>
-								<div class="margin-b32"><label>Email</label><input type="text" name="email"
-										class="comm-field" /> </div>
-								<div class="margin-b32"><label>Subject</label><input type="text" name="subject"
-										class="comm-field" /> </div>
-								<div class="margin-b32"><label>Message</label><textarea name="message" id="msg-contact"
-										rows="5"></textarea></div>
-								<p class="antispam">Leave this empty: <input type="text" name="url" /></p>
-								<p><input type="submit" value="Send message" id="submit" /></p>
+							<form method="post" id="contact-form" action="include/contact-process.php">
+								<div class="margin-b32">
+									<label for="contact-name">Name</label>
+									<input class="comm-field" id="contact-name" name="name" autocomplete="name" maxlength="100" required>
+								</div>
+								<div class="margin-b32">
+									<label for="contact-email">Email</label>
+									<input class="comm-field" type="email" id="contact-email" name="email" autocomplete="email" maxlength="254" required>
+								</div>
+								<div class="margin-b32">
+									<label for="contact-subject">Subject</label>
+									<input class="comm-field" id="contact-subject" name="subject" maxlength="150" required>
+								</div>
+								<div class="margin-b32">
+									<label for="msg-contact">Message</label>
+									<textarea id="msg-contact" name="message" rows="5" maxlength="5000" required></textarea>
+								</div>
+								<label hidden class="antispam">Leave this empty <input name="url" tabindex="-1" autocomplete="off"></label>
+								<button type="submit" id="submit">Send message</button>
 							</form>
 						</div>
-						<div id="output-contact"></div>
+						<div id="output-contact" role="status" aria-live="polite" aria-atomic="true"></div>
 					</div>
 				</div>
 			</div>

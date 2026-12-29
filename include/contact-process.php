@@ -1,94 +1,54 @@
 <?php
-/**
- * Ann Chota Legal Practitioners
- * Contact Form Processing Script
- * 
- * This script processes the contact form submission and sends an email.
- */
+// The web host supplies the sender address. Replies go to the validated visitor.
+$recipient = 'annchotalegalpractitionersaclp@gmail.com';
+header('Cache-Control: no-store');
 
-// Set headers for JSON response
-header('Content-Type: text/html; charset=UTF-8');
-
-// Configuration - UPDATE THESE VALUES
-$recipient_email = "annchotalegalpractitionersaclp@gmail.com";
-$email_subject_prefix = "[Website Contact] ";
-
-// Anti-spam: Check honeypot field
-if (!empty($_POST['url'])) {
-    die('Spam detected');
-}
-
-// Check if form was submitted via POST
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    die('Invalid request method');
-}
-
-// Sanitize and validate input
-$name = isset($_POST['name']) ? htmlspecialchars(strip_tags(trim($_POST['name']))) : '';
-$email = isset($_POST['email']) ? filter_var(trim($_POST['email']), FILTER_SANITIZE_EMAIL) : '';
-$subject = isset($_POST['subject']) ? htmlspecialchars(strip_tags(trim($_POST['subject']))) : '';
-$message = isset($_POST['message']) ? htmlspecialchars(strip_tags(trim($_POST['message']))) : '';
-
-// Validation
-$errors = array();
-
-if (empty($name)) {
-    $errors[] = "Name is required.";
-}
-
-if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = "A valid email address is required.";
-}
-
-if (empty($subject)) {
-    $errors[] = "Subject is required.";
-}
-
-if (empty($message)) {
-    $errors[] = "Message is required.";
-}
-
-// If there are validation errors, return them
-if (!empty($errors)) {
-    echo "Error: " . implode(" ", $errors);
+function respond($status, $message) {
+    http_response_code($status);
+    if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false) {
+        header('Content-Type: application/json; charset=UTF-8');
+        echo json_encode(['success' => $status === 200, 'message' => $message]);
+    } else {
+        // A native form submission still gets a readable response without JS.
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo $message . "\n\nUse your browser's Back button to return to the website.";
+    }
     exit;
 }
 
-// Build the email
-$email_subject = $email_subject_prefix . $subject;
-
-$email_body = "You have received a new message from the Ann Chota Legal Practitioners website contact form.\n\n";
-$email_body .= "Details:\n";
-$email_body .= "-----------------------------------\n";
-$email_body .= "Name: " . $name . "\n";
-$email_body .= "Email: " . $email . "\n";
-$email_body .= "Subject: " . $subject . "\n";
-$email_body .= "-----------------------------------\n\n";
-$email_body .= "Message:\n";
-$email_body .= $message . "\n\n";
-$email_body .= "-----------------------------------\n";
-$email_body .= "This email was sent from the contact form on your website.\n";
-$email_body .= "Sender IP: " . $_SERVER['REMOTE_ADDR'] . "\n";
-$email_body .= "Date/Time: " . date("Y-m-d H:i:s") . "\n";
-
-// Email headers
-$headers = "From: " . $name . " <" . $email . ">\r\n";
-$headers .= "Reply-To: " . $email . "\r\n";
-$headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
-$headers .= "MIME-Version: 1.0\r\n";
-$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-
-// Try to send the email
-$mail_sent = @mail($recipient_email, $email_subject, $email_body, $headers);
-
-if ($mail_sent) {
-    echo "Success! Your message has been sent.";
-} else {
-    // If mail() fails, try to log the error and still show a user-friendly message
-    error_log("Contact form email failed to send. From: $email, Subject: $subject");
-    
-    // Even if email fails, we can still acknowledge receipt
-    // You might want to save to a database or file as backup
-    echo "Success! Your message has been received. We will contact you shortly.";
+function field($key, $limit) {
+    $value = $_POST[$key] ?? '';
+    if (!is_string($value) || strpos($value, "\0") !== false ||
+        !preg_match('/^.{1,' . $limit . '}$/usD', trim($value)) ||
+        !preg_match('/\S/u', $value)) {
+        respond(422, 'Check that each field is filled in and within the length limit.');
+    }
+    return trim($value);
 }
-?>
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    respond(405, 'Please use the contact form.');
+}
+if (($_POST['url'] ?? '') !== '') {
+    respond(422, 'Please leave the website field empty.');
+}
+
+$name = field('name', 100);
+$email = field('email', 254);
+$subject = field('subject', 150);
+$message = field('message', 5000);
+
+if (preg_match('/[\x00-\x1F\x7F]/', $name . $subject . $email) ||
+    !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    respond(422, 'Please check your name, email address and subject.');
+}
+
+$body = "Name: $name\nEmail: $email\nSubject: $subject\n\n$message";
+$headers = "Reply-To: $email\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
+$sent = function_exists('mail') && @mail($recipient, '[Website Contact] ' . $subject, $body, $headers);
+if (!$sent) {
+    error_log('Website enquiry could not be handed to the mail service.');
+    respond(503, 'We could not send your message. Please try again or call +260 760 253 990.');
+}
+respond(200, 'Thank you. Your message has been submitted.');
