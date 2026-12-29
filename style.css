@@ -899,6 +899,15 @@ section {
   text-align: center;
 }
 
+/* Marked up as a div: the light theme darkens every <p>, which is unreadable on this dark footer */
+.footer-disclaimer {
+  max-width: 720px;
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .copyright-text {
   color: rgba(255, 255, 255, 0.6);
   font-size: 14px;
@@ -1301,6 +1310,14 @@ section {
   color: var(--white) !important;
 }
 
+.welcome-signature {
+  margin-top: 28px;
+  font-family: 'Crimson Text', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
 .about-practice-list {
   list-style: none;
   padding: 0;
@@ -1667,12 +1684,18 @@ section[id] {
   margin-bottom: 15px;
 }
 
-.commitment-text {
-  font-size: 1.15rem;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 800px;
-  margin: 0 auto;
+.commitment-point {
+  margin-top: 30px;
+}
+
+/* Short gold bar above each commitment */
+.commitment-point::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin: 0 auto 16px;
+  background: var(--gold);
 }
 
 /* =========================================================
@@ -2326,7 +2349,8 @@ body.light-theme #footer-var2 {
     margin-bottom: 16px;
   }
 
-  .about-lead {
+  .about-lead,
+  .about-text {
     font-size: 1rem;
   }
 
@@ -2408,10 +2432,6 @@ body.light-theme #footer-var2 {
 
   .commitment-title {
     font-size: 1.5rem;
-  }
-
-  .commitment-text {
-    font-size: 1rem;
   }
 
   /* Founder Section Mobile */

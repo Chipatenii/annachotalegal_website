@@ -10,7 +10,7 @@
 header('Content-Type: text/html; charset=UTF-8');
 
 // Configuration - UPDATE THESE VALUES
-$recipient_email = "annchotalegalpractitioners@gmail.com";
+$recipient_email = "annchotalegalpractitionersaclp@gmail.com";
 $email_subject_prefix = "[Website Contact] ";
 
 // Anti-spam: Check honeypot field
