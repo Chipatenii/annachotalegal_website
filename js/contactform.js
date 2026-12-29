@@ -4,20 +4,39 @@
     const form = document.getElementById('contact-form');
     if (!form) return;
 
-    // Only replace suggestions. A visitor's own subject belongs to their draft.
+    // Practice links carry only a predefined category in the URL fragment.
+    const areas = new Map([
+        ['contract-breach', 'Contract & Breach'],
+        ['conveyancing', 'Conveyancing'],
+        ['family-law', 'Family Law'],
+        ['corporate-law', 'Corporate Law'],
+        ['commercial-law', 'Commercial Law'],
+        ['immigration-law', 'Immigration Law'],
+        ['employment-law', 'Employment Law'],
+        ['constitutional-law', 'Constitutional Law'],
+        ['tort-negligence', 'Tort & Negligence'],
+        ['investment-mining-licences', 'Investment & Mining Licences'],
+        ['criminal-law', 'Criminal Law']
+    ]);
     const subject = form.elements.namedItem('subject');
     let suggestion = '';
     subject.addEventListener('input', () => { suggestion = ''; });
-    document.querySelectorAll('.practice-link').forEach(link => {
-        link.addEventListener('click', event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            if (subject.value.trim() && subject.value !== suggestion) return;
-            suggestion = link.querySelector('h3').textContent;
-            subject.value = suggestion;
+
+    function selectArea() {
+        const area = areas.get(location.hash.slice(1));
+        if (!area) return;
+        if (!subject.value.trim() || subject.value === suggestion) {
+            suggestion = area;
+            subject.value = area;
             subject.setCustomValidity('');
-            document.getElementById('output-contact').textContent = '';
-        });
-    });
+        }
+        form.focus({ preventScroll: true });
+        if (window.matchMedia('(max-width: 46rem)').matches) {
+            form.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+    }
+    selectArea();
+    window.addEventListener('hashchange', selectArea);
 
     if (!window.fetch || !window.AbortController) return;
 

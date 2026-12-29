@@ -2,6 +2,23 @@
     'use strict';
 
     const body = document.body;
+    // Keep bookmarks from the old single-page site working.
+    if (document.getElementById('home')) {
+        const destinations = new Map([
+            ['#about', 'about.html'],
+            ['#services', 'services.html'],
+            ['#founder', 'founder.html'],
+            ['#contact', 'contact.html'],
+            ['#contact-form', 'contact.html#contact-form']
+        ]);
+        function followBookmark() {
+            const destination = destinations.get(location.hash);
+            if (destination) location.replace(destination);
+        }
+        followBookmark();
+        window.addEventListener('hashchange', followBookmark);
+    }
+
     const theme = document.getElementById('theme-toggle');
     function applyTheme(light) {
         body.classList.toggle('light-theme', light);
@@ -61,32 +78,11 @@
     }
 
     const topLink = document.querySelector('.scrolltop');
-    const header = document.getElementById('header-bar');
-    const sections = [...document.querySelectorAll('main > section[id]')];
-    const links = document.querySelectorAll('nav a[href^="#"]');
-    let active;
-    let queued = false;
-
-    function updateNavigation() {
-        queued = false;
-        const edge = Math.max(0, header.getBoundingClientRect().bottom) + 40;
-        const current = sections.filter(section => section.getBoundingClientRect().top <= edge).pop();
-        topLink.hidden = window.scrollY < window.innerHeight * 0.75;
-        if (!current || current.id === active) return;
-        active = current.id;
-        links.forEach(link => {
-            if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        });
+    function updateTopLink() {
+        topLink.hidden = window.scrollY < Math.min(300, window.innerHeight * 0.75);
     }
-
-    function scheduleUpdate() {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(updateNavigation);
-    }
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    window.addEventListener('pageshow', scheduleUpdate);
-    updateNavigation();
+    window.addEventListener('scroll', updateTopLink, { passive: true });
+    window.addEventListener('resize', updateTopLink);
+    window.addEventListener('pageshow', updateTopLink);
+    updateTopLink();
 })();
