@@ -10,6 +10,12 @@
     function report(message, state) {
         output.dataset.state = state;
         output.textContent = message;
+        // Reveal feedback below the button without moving someone editing a field.
+        if (message && state !== 'pending' && !form.contains(document.activeElement)
+            && submit.getBoundingClientRect().bottom > 0
+            && submit.getBoundingClientRect().top < window.innerHeight) {
+            output.scrollIntoView({ block: 'nearest' });
+        }
     }
 
     form.addEventListener('input', event => {
