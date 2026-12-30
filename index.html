@@ -7,8 +7,8 @@
     <title>Ann Chota Legal Practitioners | Lawyers in Lusaka, Zambia</title>
     <meta name="description" content="Legal advice and representation for individuals, businesses and institutions in Zambia. Meet the firm and explore our legal services.">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css">
-    <script src="js/init.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=menu2">
+    <script src="js/init.js?v=menu2" defer></script>
     <script src="js/contactform.js" defer></script>
 </head>
 <body id="top">
@@ -55,38 +55,28 @@
                 <a href="founder.html">The founder</a>
                 <a href="contact.html">Contact us</a>
             </nav>
-            <button type="button" class="nav-button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
-            </button>
+            <details id="mobile-menu">
+                <summary class="nav-button" aria-label="Menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>
+                </summary>
+                <div class="menu-panel">
+                    <nav aria-label="Mobile" class="menu-mobile">
+                        <a href="#home" aria-current="page">Home</a>
+                        <a href="#about">About the firm</a>
+                        <a href="#services">Services</a>
+                        <a href="#founder">The founder</a>
+                        <a href="#contact">Contact us</a>
+                    </nav>
+                    <div class="quick-actions">
+                        <a href="tel:+260760253990">Call</a>
+                        <a href="mailto:annchotalegalpractitionersaclp@gmail.com">Email</a>
+                        <a href="https://wa.me/260975025037" target="_blank" rel="noopener">WhatsApp</a>
+                    </div>
+                </div>
+            </details>
         </div>
     </header>
-
-    <dialog id="mobile-menu" aria-label="Navigation" hidden>
-        <div class="drawer-header">
-            <a href="index.html" class="logo"><img src="images/logo-annchota.png" width="260" height="70" alt="Ann Chota Legal Practitioners"></a>
-            <button type="button" class="exit-mobile" aria-label="Close menu" autofocus>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>
-            </button>
-        </div>
-        <nav aria-label="Mobile" class="menu-mobile">
-            <a href="index.html" aria-current="page">Home</a>
-            <a href="about.html">About the firm</a>
-            <a href="services.html">Services</a>
-            <a href="founder.html">The founder</a>
-            <a href="contact.html">Contact us</a>
-        </nav>
-        <div class="quick-actions">
-            <a href="tel:+260760253990">Call</a>
-            <a href="mailto:annchotalegalpractitionersaclp@gmail.com">Email</a>
-            <a href="https://wa.me/260975025037" target="_blank" rel="noopener">WhatsApp</a>
-        </div>
-        <address>
-            Property No. 18, Kabulonga Road,<br>Ibex Hill, Lusaka, Zambia
-            <div><a href="tel:+260760253990">+260 760 253 990</a><br><a href="tel:+260975025037">+260 975 025 037</a></div>
-            <a href="mailto:annchotalegalpractitionersaclp@gmail.com">annchotalegal<wbr>practitionersaclp<wbr>@gmail.com</a>
-        </address>
-        <a href="https://www.linkedin.com/company/ann-chota-legal-practitioners/">LinkedIn</a>
-    </dialog>
 
     <main id="content" tabindex="-1">
         <section id="home" tabindex="-1">

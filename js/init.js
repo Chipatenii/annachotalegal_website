@@ -1,7 +1,6 @@
 (() => {
     'use strict';
 
-    const body = document.body;
     // Match the mobile layout in style.css, including landscape phones.
     const compact = window.matchMedia('(max-width: 56rem), (max-height: 30rem) and (pointer: coarse)');
     function onLayoutChange(callback) {
@@ -87,40 +86,30 @@
         window.addEventListener('pageshow', highlightSection);
     }
 
-    const drawer = document.getElementById('mobile-menu');
-    const opener = document.querySelector('.nav-button');
-
-    // Older browsers and visitors without JS retain the inline navigation.
-    if (typeof drawer.showModal === 'function') {
-        drawer.hidden = false;
-        opener.hidden = false;
-        body.classList.add('has-drawer');
-
-        function closeMenu() {
-            if (drawer.open) drawer.close();
-            body.classList.remove('menu-open');
-            opener.setAttribute('aria-expanded', 'false');
-        }
-
-        opener.addEventListener('click', () => {
-            drawer.showModal();
-            drawer.scrollTop = 0;
-            body.classList.add('menu-open');
-            opener.setAttribute('aria-expanded', 'true');
-        });
-        drawer.addEventListener('cancel', event => {
-            event.preventDefault();
-            closeMenu();
-        });
-        drawer.addEventListener('click', event => {
-            const outside = event.clientX < drawer.getBoundingClientRect().left;
-            if ((event.target === drawer && outside) || event.target.closest('a, .exit-mobile')) closeMenu();
-        });
-        window.addEventListener('resize', () => {
-            if (!compact.matches && drawer.open) closeMenu();
-        });
-        window.addEventListener('hashchange', closeMenu);
+    // Native disclosure keeps navigation usable before scripts load.
+    const menu = document.getElementById('mobile-menu');
+    const toggle = menu.querySelector('summary');
+    function closeMenu() {
+        menu.open = false;
     }
+    function closeOutside(event) {
+        if (menu.open && !menu.contains(event.target)) closeMenu();
+    }
+    menu.addEventListener('click', event => {
+        if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', event => {
+        if (menu.open && event.key === 'Escape') {
+            closeMenu();
+            toggle.focus();
+        }
+    });
+    onLayoutChange(closeMenu);
+    window.addEventListener('hashchange', closeMenu);
+    window.addEventListener('pagehide', closeMenu);
+    document.getElementById('header-bar').classList.add('menu-ready');
 
     const topLink = document.querySelector('.scrolltop');
     function updateTopLink() {
