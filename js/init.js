@@ -87,28 +87,6 @@
         window.addEventListener('pageshow', highlightSection);
     }
 
-    const theme = document.getElementById('theme-toggle');
-    function applyTheme(light) {
-        body.classList.toggle('light-theme', light);
-        theme.setAttribute('aria-pressed', String(light));
-    }
-
-    try {
-        applyTheme(localStorage.getItem('theme') === 'light');
-    } catch {
-        // Storage can be unavailable in private browsing.
-    }
-    theme.hidden = false;
-    theme.addEventListener('click', () => {
-        const light = !body.classList.contains('light-theme');
-        applyTheme(light);
-        try {
-            localStorage.setItem('theme', light ? 'light' : 'dark');
-        } catch {
-            // Keep the selection for this page view.
-        }
-    });
-
     const drawer = document.getElementById('mobile-menu');
     const opener = document.querySelector('.nav-button');
 
