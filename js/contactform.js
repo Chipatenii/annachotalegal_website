@@ -22,16 +22,28 @@
     let suggestion = '';
     subject.addEventListener('input', () => { suggestion = ''; });
 
-    function selectArea() {
-        const area = areas.get(location.hash.slice(1));
-        if (!area) return;
+    function suggestSubject(area) {
         if (!subject.value.trim() || subject.value === suggestion) {
             suggestion = area;
             subject.value = area;
             subject.setCustomValidity('');
         }
+    }
+
+    document.querySelectorAll('.practice-link[data-area]').forEach(link => {
+        link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+            const area = areas.get(link.dataset.area);
+            if (area) suggestSubject(area);
+        });
+    });
+
+    function selectArea() {
+        const area = areas.get(location.hash.slice(1));
+        if (!area || !form.getClientRects().length) return;
+        suggestSubject(area);
         form.focus({ preventScroll: true });
-        if (window.matchMedia('(max-width: 46rem)').matches) {
+        if (form.closest('.mobile-section') || window.matchMedia('(max-width: 46rem)').matches) {
             form.scrollIntoView({ behavior: 'instant', block: 'start' });
         }
     }

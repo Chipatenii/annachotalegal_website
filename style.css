@@ -40,10 +40,10 @@ body.light-theme {
 
 .container { width: min(100% - 2 * var(--gutter), 74rem); margin-inline: auto; }
 img { display: block; max-width: 100%; height: auto; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font: 400 1.12em/1.14 var(--serif); color: var(--title); text-wrap: balance; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { font: 400 1.12em/1.14 var(--serif); color: var(--title); text-wrap: balance; }
 .page-title, h2 { font-size: clamp(2.1rem, 3.7vw, 3.25rem); letter-spacing: -.032em; margin-bottom: 1.3rem; }
-h3, .principles h2, .services-grid h2, #founder h2, .contact-details h2, #enquiry-title {
+h3, .principles :is(h2, h3), .services-grid :is(h2, h3), #founder :is(h2, h3):not(.page-title), .contact-details :is(h2, h3), #enquiry-title {
     font-size: 1.55rem;
     color: var(--accent);
     letter-spacing: normal;
@@ -174,6 +174,15 @@ address a, .contact-details a, #mobile-menu > a { display: inline-block; padding
 .primary span { font-size: 1.35rem; margin-left: 1rem; line-height: 1; color: var(--gold); }
 .primary:hover { background: #49351a; }
 
+/* The home page includes all sections on phones. Desktop pages stand alone. */
+.mobile-section { display: none; }
+.mobile-section .practice > h3 {
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    color: var(--title);
+    letter-spacing: -.03em;
+}
+#practice { scroll-margin-top: 1.5rem; }
+
 /* Firm, services and founder */
 main > section:not(#home) { padding-block: clamp(3rem, 6.5vw, 6rem); }
 #services, #contact { background: var(--alt); }
@@ -185,7 +194,7 @@ main > section:not(#home) { padding-block: clamp(3rem, 6.5vw, 6rem); }
 .firm > p { max-width: 44rem; }
 .principles, .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 4rem; margin-block: 2rem; }
 .services-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
-.services-grid h2 { font-size: clamp(1.35rem, 2vw, 1.65rem); }
+.services-grid :is(h2, h3) { font-size: clamp(1.35rem, 2vw, 1.65rem); }
 .principles > div { display: grid; grid-template-columns: auto 1fr; align-content: start; column-gap: 1rem; }
 .principles .icon { width: 1.75rem; height: 1.75rem; grid-row: span 2; }
 .purpose { gap: 1.25rem; }
@@ -198,10 +207,10 @@ main > section:not(#home) { padding-block: clamp(3rem, 6.5vw, 6rem); }
     background: rgb(191 147 71 / 14%);
 }
 .values { margin-block: 3rem; }
-.values > h2 { color: var(--title); font-size: 2rem; }
+.values > :is(h2, h3) { color: var(--title); font-size: 2rem; }
 .values .principles { grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
 .values .principles > div { display: block; }
-.values h3 { margin: .5rem 0; font: 400 1.4rem/1.25 var(--serif); color: var(--title); }
+.values .principles :is(h3, h4) { margin: .5rem 0; font: 400 1.4rem/1.25 var(--serif); color: var(--title); }
 .values p, .practice-grid p { font-size: .96rem; line-height: 1.6; }
 .services-grid .icon { display: block; width: 2.25rem; height: 2.25rem; margin-bottom: 1rem; }
 summary::after { margin-left: auto; }
@@ -241,13 +250,13 @@ details[open] summary::after { transform: rotate(225deg); }
     border-radius: .55rem;
     border: 1px solid var(--line);
 }
-.practice-grid h3 { font-size: 1.38rem; margin: 0; color: var(--title); text-wrap: initial; }
+.practice-grid :is(h3, h4) { font-size: 1.38rem; margin: 0; color: var(--title); text-wrap: initial; }
 .practice-grid p { grid-column: 2 / -1; }
 .practice-grid .icon:first-child { width: 1.7rem; height: 1.7rem; }
 .practice-grid .icon:last-child { grid-area: 1 / 3; width: 1.1rem; margin-top: .1rem; }
 .practice-grid .practice-help { background: rgb(191 147 71 / 10%); border-color: var(--accent); }
 .practice-grid a:is(:hover, :focus-visible) { border-color: var(--accent); }
-.practice-grid a:is(:hover, :focus-visible) h3 { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.practice-grid a:is(:hover, :focus-visible) :is(h3, h4) { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 #contact-form { scroll-margin-top: 1.5rem; }
 #contact-form:focus { outline: none; }
 
@@ -257,8 +266,8 @@ details[open] summary::after { transform: rotate(225deg); }
 #founder .actions { margin-top: 1rem; }
 
 /* Enquiries */
-.contact-details h2, .network { display: inline-flex; align-items: center; gap: .65rem; }
-.contact-details h2 { display: flex; margin: 1.5rem 0 .2rem; }
+.contact-details :is(h2, h3), .network { display: inline-flex; align-items: center; gap: .65rem; }
+.contact-details :is(h2, h3) { display: flex; margin: 1.5rem 0 .2rem; }
 #contact-form { display: grid; gap: 1rem; }
 label { display: block; margin-bottom: .35rem; font-weight: 600; color: var(--title); }
 input, textarea {
@@ -293,12 +302,18 @@ footer address div:first-child .icon { margin-top: .1rem; }
 @media (max-width: 68rem) {
     .values .principles, .practice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .values .principles > div { display: grid; }
-    .values h3 { margin-top: 0; }
+    .values .principles :is(h3, h4) { margin-top: 0; }
 
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .split { gap: 5%; }
 }
-@media (max-width: 56rem) {
+@media (max-width: 56rem), (max-height: 30rem) and (pointer: coarse) {
+    .mobile-section { display: block; }
+    #welcome { padding-bottom: 0; }
+    .mobile-section .page-title { font-size: clamp(2.1rem, 6vw, 3rem); }
+    .mobile-section .practice { margin-top: 2.5rem; }
+    .mobile-section .practice-grid { gap: .7rem; }
+    .mobile-section .services-grid { margin-top: 1.75rem; }
     :root { --header: 4.5rem; }
     .header-row { gap: .5rem; }
     .logo { width: min(11rem, 51vw); }
@@ -344,7 +359,7 @@ footer address div:first-child .icon { margin-top: .1rem; }
 @media (max-width: 35rem) {
     .principles, .services-grid { grid-template-columns: 1fr; }
     .hero .actions { font-size: .94rem; gap: .5rem 1rem; }
-    .services-grid h2 { font-size: 1.55rem; }
+    .services-grid :is(h2, h3) { font-size: 1.55rem; }
 }
 @media (max-width: 22rem) {
     .hero .actions { flex-direction: column; gap: 0; }
@@ -355,7 +370,7 @@ footer address div:first-child .icon { margin-top: .1rem; }
 @media (max-height: 30rem) {
     header { position: static; }
     html { scroll-padding-top: 0; }
-
+    #home { scroll-margin-top: var(--header); }
 }
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
