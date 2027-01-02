@@ -16,20 +16,19 @@
         ['contact.html', '#contact']
     ]);
 
-    // A shared desktop URL should land at the same place in the scrolling page.
+    // Every page must open at its own address on phones: search engines crawl
+    // with a phone layout and cannot index a page that redirects elsewhere.
+    // Following a link from one still leads into the scrolling home page.
     if (!home) {
-        const section = pages.get(location.pathname.split('/').pop());
-        function openMobilePage() {
-            if (!compact.matches || !section) return;
-            // Never discard a message in progress when a desktop window narrows.
-            if ([...document.querySelectorAll('#contact-form [required]')].some(field => field.value)) return;
-            const hash = location.hash;
-            const target = (section === '#services' && hash === '#practice') ||
-                (section === '#contact' && hash && hash !== '#top' && hash !== '#content');
-            location.replace('index.html' + (target ? hash : section));
-        }
-        openMobilePage();
-        onLayoutChange(openMobilePage);
+        document.addEventListener('click', event => {
+            if (!compact.matches || event.defaultPrevented || event.button ||
+                event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+            const link = event.target.closest('a');
+            const [file, hash] = (link?.getAttribute('href') || '').split('#');
+            if (!pages.has(file)) return;
+            event.preventDefault();
+            location.href = 'index.html' + (hash ? '#' + hash : pages.get(file));
+        });
     } else {
         const navigation = [...document.querySelectorAll('nav a')];
         const links = [...document.links]
